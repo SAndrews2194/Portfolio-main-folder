@@ -1,0 +1,68 @@
+Course: Security Operations and the Defense Analyst
+Semester: first semester 2026
+Knowledge area: Network security monitoring; SOC analysis and incident triage
+Intended reader: Cisco course instructor 
+Question investigated
+What can an analyst determine from an authorized network capture when comparing Telnet and SSH traffic, and what should not be inferred from the capture alone?
+
+
+Diagnostic and capture method
+Approved environment: [name the course-provided lab or other explicitly authorized environment]
+Tool: Wireshark [version], with [operating system or lab environment, if required by your course]
+Capture context: [brief, sanitized description; do not include addresses, account names, credentials, or raw capture data]
+
+In the approved environment, capture only the lab traffic needed for the exercise. Do not capture unrelated or third-party traffic.
+In Wireshark, use this capture filter if you need to limit collection to the two protocol ports:
+text
+
+
+tcp port 23 or tcp port 22
+After capture, use this display filter to inspect those ports:
+text
+
+
+tcp.port == 23 || tcp.port == 22
+Record only sanitized observations relevant to the question, such as protocol, visible connection behavior, and whether application content appears readable. Do not include credentials, personal information, or raw packet contents in the report.
+Workflow
+Stage	Action	Record
+Scope	Confirm the course-approved environment and authorized traffic	Sanitized environment description
+Capture	Capture the relevant lab traffic using the filter above	Tool and filter used
+Inspect	Apply the display filter and examine the relevant packets	Protocol and observable behavior
+Sanitize	Remove sensitive identifiers and payload details	Two short, non-sensitive evidence excerpts
+Interpret	Compare observations with the limits of packet-level evidence	Conclusion, limitation, and next check
+Telnet/SSH comparison
+Aspect	Telnet	SSH
+Common TCP port	23	22
+Typical security property	Does not encrypt the session by default; content may be readable in a suitable capture	Encrypts the session after connection setup
+What a capture may show	Connection metadata and, depending on the traffic and capture, readable application content	Connection metadata and setup information; session content is generally encrypted
+Analyst caution	A readable capture can expose sensitive content; do not reproduce it in a report	Encryption limits content visibility but does not, by itself, prove the connection is safe or authorized
+Sanitized evidence excerpts
+Replace these examples with brief observations from your own capture. Do not paste credentials, personal information, or packet payloads.
+
+Excerpt 1 — [Telnet or SSH]: “The capture showed a TCP connection using [observed port].”
+Excerpt 2 — [Telnet or SSH]: “In the packets examined, application content was [readable/not readable].”
+For each excerpt, state the packet or observation that supports it in a way that does not expose private capture details. Avoid claiming that a port number alone proves which application was used.
+
+Week 5 AI display-filter task disclosure
+In sanitized terms, disclose what happened in your required task:
+
+What was proposed: [Describe the proposed display-filter idea without reproducing the prompt or response.]
+What I tested: [Name the approved capture and the filter you actually applied. Keep private capture context in Blackboard.]
+Evidence check 1: Did the filter return packets consistent with the expected protocol or [blocked]
+Evidence check 2: [Did you inspect matching packets or compare the result with another relevant observation? Summarize the result.]
+Correction or acceptance: [State what you changed after testing, or why you accepted the proposed filter. If it did not work as expected, describe the correction without including sensitive data.]
+The actual prompt, response, and private capture context belong in Blackboard—not in this report.
+
+Limitation and next check
+Limitation: A short capture from one approved lab scenario cannot establish how a protocol is used across an entire organization. Encryption also limits what an analyst can conclude about session contents from packets alone.
+
+Next check: [Name one appropriate follow-up in the approved environment, such as confirming the observation against the lab’s expected traffic or checking a permitted log source. Do not collect or inspect traffic outside your authorization.]
+
+Professional reflection
+This exercise reinforced that an analyst should distinguish observed evidence from assumptions. A port or packet pattern can guide triage, but it is not enough on its own to establish whether activity is malicious or authorized. Clear notes, careful handling of sensitive data, and escalation when evidence is incomplete support sound SOC work.
+
+Revision after feedback
+After feedback, I revised [name the section or claim]. The change was [briefly explain what you clarified, corrected, or removed], because [state how the feedback improved accuracy, reproducibility, or sanitization].
+
+AI use and verification
+I used AI to [describe the limited assistance, such as proposing a filter or helping organize the report]. I tested the filter in the approved environment and verified the result by [briefly name your two checks]. I corrected or accepted the suggestion based on those observations. AI output was treated as a proposal, not as evidence; the reported findings are based on my own lab verification.
