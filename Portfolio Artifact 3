@@ -1,0 +1,93 @@
+text
+
+
+Alert or observation
+        ↓
+Open incident record; confirm authority and scope
+        ↓
+Triage and preserve authorized evidence
+        ↓
+Assess against escalation criteria
+        ↓
+Analyst recommendation → authorized approver decision
+        ↓
+Investigate / escalate / close
+        ↓
+Secure handoff, review and lessons learned
+Ordered triage steps
+Step	Input	Action	Evidence recorded	Owner
+1. Confirm and scope	Alert, report, or observed anomaly; asset inventory	Open an incident record. Confirm the affected asset, business owner, time zone, authorization, and who may approve containment. Avoid making changes while authority and scope are unclear.	Incident ID; reporter; asset identifier; reported time and time zone; scope; authorization and approval contacts	Incident coordinator
+2. Preserve the situation	Authorized access to the affected host; response plan	Follow the organization’s evidence-preservation procedure. Record the host’s observed state and the time of each action. Do not shut down, reboot, isolate, or alter the host unless an authorized decision-maker approves it or an established emergency procedure applies.	Observer; timestamps; host state; tools and commands used; actions taken; approvals; any unavoidable changes	First responder
+3. Capture volatile information	Host state; approved collection method	If authorized and within the responder’s competence, collect relevant volatile system information before shutdown. The transcript suggests recording date/time, uname -a, interface details, network connections, processes, and routes. Use locally appropriate commands; note errors and substitutions.	Collection start/end time; command/tool and version if known; output file names; collection location; operator; deviations	Host responder
+4. Review relevant logs	Approved access to system logs	Identify applicable authentication and login records, such as the system’s auth log and btmp/wtmp files where present. Preserve originals using approved handling; review copies where feasible. Do not assume a log’s meaning from its filename alone.	Source path; time range; acquisition method; file metadata or integrity values if required by policy; relevant observations; gaps	Log analyst
+5. Document and protect evidence	Collected outputs and notes	Inventory the evidence, restrict access, and store it in the approved evidence location. Record transfers and custodians. Do not email or upload sensitive evidence to an unapproved destination.	Evidence ID; filename; source; collection time; custodian; storage location; transfer/receipt details; integrity checks if performed	Evidence custodian
+6. Assess and recommend	Triage notes, logs, system information, asset criticality	Compare observations with incident criteria and business impact. Record facts separately from hypotheses. Recommend investigation, escalation, or closure; do not perform containment or recovery merely because it is recommended.	Findings; confidence and limitations; impact assessment; recommendation; supporting evidence IDs	Incident analyst
+7. Obtain decision and hand off	Analyst recommendation; approval matrix	Route the recommendation to the authorized incident lead or business/security approver. Record the decision and rationale. If escalated, hand over the evidence inventory, open questions, and next owner.	Decision-maker; decision/time; approval scope; conditions; next owner; accepted handoff	Incident lead / designated approver
+Command-handling note: The transcript illustrates shell redirection into report.txt. That is a lab exercise, not a guarantee of forensic soundness. Writing to the affected host changes it. Follow the approved collection procedure, document any such change, and use a designated evidence destination when required. Never run commands or access systems without authorization.
+
+Decision table
+Outcome	Conditions	Approval limits
+Investigate	A credible anomaly exists, but available evidence is incomplete or does not yet meet escalation criteria; more authorized review can clarify scope or impact.	Analyst may recommend additional review within assigned duties. Any collection beyond granted scope, disruptive testing, or system change requires the applicable authorization.
+Escalate	Evidence suggests unauthorized access, ongoing activity, sensitive-data exposure, material business impact, multiple affected assets, or a legal/regulatory notification concern; or the analyst cannot safely determine scope.	Analyst records and promptly routes the concern. Containment, shutdown, account disablement, external notification, or other material actions require the designated incident lead/authority under the response plan, except where a pre-approved emergency procedure explicitly applies.
+Close	The incident lead determines the report is a false positive, benign event, or resolved matter; scope and evidence have been reviewed; required follow-up is assigned or documented.	The analyst may recommend closure. Only the designated incident lead or other authorized approver closes the incident. Preserve the record and evidence under retention policy.
+Reusable handoff template
+text
+
+
+Incident ID:
+Date/time and time zone:
+Current owner / receiving owner:
+Affected asset(s) and business owner:
+Authorization and scope:
+Summary of observed facts:
+Assessment (separate facts from hypotheses):
+Potential impact:
+Actions performed (who, what, when, and approval):
+Recommendations only (not performed):
+Evidence inventory and secure location:
+Evidence custodians / transfer details:
+Collection limitations, gaps, or system changes:
+Open questions and requested next steps:
+Escalation urgency and reason:
+Decision required from:
+Approval / decision, approver, and timestamp:
+Next review time:
+Practice example — invented scenario
+This example is fictional and is not a finding from the supplied transcript or a real system.
+
+A lab responder notices an unfamiliar process during an authorized exercise. The responder records the host identifier and observation time, follows the lab’s approved procedure to collect a process listing and relevant authentication records, and stores the outputs in the designated exercise evidence area. The responder records that the process’s purpose is not yet confirmed and recommends escalation to the lab incident lead for review. No process is stopped and the host is not shut down. The incident lead decides whether further analysis is authorized and records that decision in the incident record.
+
+Cross-links to companion artifacts
+Add links or artifact IDs before submission; none were provided in the prompt.
+
+System Security artifact: Portfolio Artifact 3
+Connection Security artifact:Portfolio Artifact 3
+Keep the incident record’s evidence IDs consistent across all three artifacts. Do not paste raw logs, account details, or screenshots containing sensitive information into a public-facing submission.
+Limitations
+The supplied transcript describes a lab demonstration, not verified evidence of an actual incident. Its sample results must not be presented as findings about another system.
+Volatile information can change while being collected; collection itself may affect the host. This workflow does not establish forensic admissibility or replace approved acquisition, chain-of-custody, retention, or legal procedures.
+Commands, log names, paths, and available tools vary by distribution and configuration. Validate locally; for example, wtmp is generally historical login accounting, while a current-session check is a different query.
+A text report alone may omit useful context, integrity verification, or evidence metadata. Record what was collected, how, by whom, and where it was stored.
+The decision table is a generic model. The organization’s incident plan, authority matrix, contractual duties, and applicable law govern actual decisions.
+NIST guidance
+NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management, is the current revision listed by NIST and was published in April 2025. It frames incident response in the context of the Cybersecurity Framework 2.0 and recommends adapting response practices to organizational context. This document is a high-level aid, not a claim of compliance. 
+National Institute of Standards and Technology
+
+NIST SP 800-61 Rev. 3 publication page
+Reflection
+The main lesson from the lab is that timing, authorization, and documentation matter: useful information may be lost or changed if a system is shut down or altered too soon. At the same time, collecting evidence is not automatically harmless. A responder should know the scope of their authority, preserve what they can using approved procedures, distinguish observations from interpretations, and leave disruptive decisions to the designated approver.
+
+AI-use and verification disclosure
+Sanitized draft disclosure — edit it to match what you actually did and the Week 8 handoff method required by your course. I used an AI assistant in this chat to organize the supplied lab transcript into a defensive triage workflow, decision table, handoff template, and practice example. I did not provide the assistant with raw system logs, account details, or score screenshots. The text below is a disclosure draft, not evidence that the checks were completed.
+
+Week 8 AI handoff method: `[insert the exact method and record/reference required by your Week 8 instructions; do not claim a handoff that did not occur]`
+Verification check 1: ` Checked NIST’s publication listing. It identifies SP 800-86 as Guide to Integrating Forensic Techniques into Incident Response, with status “Final” and release date 9/01/2006
+Verification check 2: Best evidence: Evidence in its original state, such as an original storage device or a verified, unaltered archive.
+Corroborative evidence: Evidence that supports an assertion or conclusion drawn from best evidence.
+Circumstantial evidence: Evidence that, together with other facts, supports an inference or hypothesis rather than directly proving it.
+Corrections made after checking: No changes to the supplied text. The four phases it describes—collection, examination, analysis, and reporting—match the process named in the NIST publication listing.  
+Final analyst judgment:: The supplied explanation is consistent with the NIST listing on the four-phase process and publication details. The Week 8 handoff and course-specific requirements remain unverified. An authorized human should make operational decisions; do not fill in missing records or claim checks that were not performed.
+The draft above has been checked against the supplied transcript for the described collection topics and against NIST’s official publication page for the guidance citation. Those checks do not verify your simulation record, course-specific Week 8 method, or any system evidence. Replace the bracketed fields with your actual records; do not invent verification results. Reuse your completed simulation record rather than conducting another AI interaction solely to create publication evidence. Keep transcripts and source screenshots private in Blackboard, and do not publish vendor answer sheets, raw logs, account details, or score screenshots.
+
+
+
