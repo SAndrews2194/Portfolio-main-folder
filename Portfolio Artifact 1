@@ -1,0 +1,143 @@
+Which of the following Splunk sourcetypes would help you identify the source ip of an unauthorized attempt to access Frothly Brewery's Amazon EC2 instances?
+
+
+ms:aad:signin
+
+
+aws:cloudtrail
+
+
+aws:s3:accesslogs
+
+
+access_combined 
+aws:cloudtrail — CloudTrail records AWS API activity and includes the sourceIPAddress field, which can identify the IP associated with an access attempt
+Which of the following Splunk sourcetypes would help you to identify a malware outbreak on a segment of on-premise user workstations?
+
+
+aws:cloudtrail
+
+
+access_combined
+
+
+symantec:ep:scan:file
+
+
+aws:cloudwatch:vpcflow
+
+Duck.ai said
+
+symantec:ep:scan:file — it contains Symantec Endpoint Protection file-scan events, which can reveal malware detections across on-premises workstations. 
+Which of the following Splunk sourcetypes would help you identify a new user who is attempting to access Frothly's Azure assets?
+
+
+ms:aad:signin
+
+
+aws:cloudtrail
+
+
+aws:s3:accesslogs
+
+
+access_combined
+
+Duck.ai said
+
+ms:aad:signin — it records Azure Active Directory sign-in attempts, including the user and sign-in details, so it can help identify a new user accessing Frothly’s Azure assets.identify what is in and out of scope, can you explain in simple terms for a cybersecurity analyst who is learning about the term
+
+Duck.ai said
+In cybersecurity, scope is the agreed boundary of a task—what you’re allowed and expected to examine.
+
+In scope: Systems, accounts, networks, or data explicitly included in the authorized work. You can assess these within the agreed limits.
+Out of scope: Anything not included or specifically excluded. Don’t test or access it, even if it’s connected to an in-scope system.
+For example, if an assessment covers Frothly’s Azure sign-in logs and a particular group of workstations, those are in scope. Its AWS environment or other departments’ devices are out of scope unless the authorization says otherwise.
+
+Check the written scope for exact assets, dates, permitted techniques, and limits. If something is unclear, pause and get approval before investigating it.
+3. Workflow
+When a lead arrives, I will first record what was reported, when it was reported, who reported it, and which systems or users may be involved. I will check the authorized scope before investigating. I will use the case/ticketing system to track the lead and the approved asset inventory or scope document to confirm which systems I may examine.
+
+Next, I will gather relevant context from Splunk and the available logs. I will search within the lead’s time range and identify related users, hosts, IP addresses, and events. I will choose sourcetypes based on the question: for example, aws:cloudtrail for AWS API activity and access attempts, ms:aad:signin for Azure sign-in activity, aws:s3:accesslogs for S3 object access, and aws:cloudwatch:vpcflow for network-flow patterns. I will also check relevant endpoint or web logs when they are available. I will preserve useful search terms, time ranges, event identifiers, and results in the case record.
+
+Then I will form a testable explanation—for example, “This sign-in may be unauthorized”—and look for evidence that supports or contradicts it. I will compare the event with surrounding activity, known user or asset context, and other relevant logs. I will avoid treating one unusual event as proof by itself. If the evidence is incomplete, conflicting, or outside my access or expertise, I will document that uncertainty and ask the appropriate senior analyst or incident responder to review it rather than making an unsupported conclusion.
+
+I may use AI to help organize sanitized notes, suggest investigation questions, summarize non-sensitive log-field descriptions, or check whether my explanation is clear. I will not provide it with credentials, personal data, raw sensitive logs, or unapproved identifying details. I will follow the Week 3 verification method: use bounded, sanitized input; retain the prompt and response in the approved work record; independently check factual claims against the original logs and trusted documentation; record any corrections; and obtain human approval before using AI-assisted material in a conclusion or escalation. AI output is a lead for review, not evidence.
+
+Finally, I will record the timeline, systems and sourcetypes reviewed, searches or tools used, relevant findings, alternative explanations considered, limitations, and next steps. I will escalate promptly if evidence suggests active or significant unauthorized access, if the issue is outside scope, or if uncertainty could affect a response decision. The escalation will distinguish observed facts from interpretation and clearly state what remains unknown.
+
+Success checks: The investigation stayed within authorized scope; the evidence and its source can be traced; the explanation was tested against supporting and contradictory context; AI use was bounded, retained, source-checked, corrected if needed, and human-approved; and unresolved uncertainty or potential impact was documented and escalated.
+
+I don’t have the actual 2.2 work record, so I can’t accurately cite its specific searches, prompts, responses, corrections, or approvals. Add those details from the record—for example, the exact Splunk searches and sourcetypes used, what AI was asked to do, what sources you checked, and who approved the final interpretation. Don’t claim a check or approval happened unless the record shows it.
+
+5. Success checks
+The casebook will be useful if another analyst can follow the investigation and understand how its conclusions were reached. I will check that:
+
+Conclusions are traceable: Each finding links to its supporting log event, search, or other evidence, with unsupported assumptions clearly marked.
+Timestamps preserve context: Dates, times, and time zones are recorded consistently so another analyst can reconstruct the sequence of events.
+The procedure is repeatable: The casebook records the relevant sourcetypes, search criteria, time range, and steps clearly enough for an authorized analyst to repeat the checks.
+AI assistance is verifiable: Sanitized prompts and responses are retained in the approved record; AI-generated claims are checked against evidence or trusted sources, corrections are noted, and a human approves any conclusions that use AI-assisted work.
+Scope and uncertainty are explicit: The record identifies what was examined, any limits or gaps, and what needs review or escalation.
+In the public playbook, I will place the investigation plan and casebook overview under Organizational Security. Once completed, I will cross-link the supporting log analysis under System Security and any protocol analysis under Connection Security. I will use the template fields for each artifact:
+
+Overview: Purpose, scope, and question being investigated.
+What you did: Ordered steps, tools, searches, and relevant time range.
+Evidence: Findings with traceable references and timestamps, including time zone.
+AI use and verification: Sanitized input, retained output, source checks, corrections, and human approval—or a note that AI was not used.
+Learning: What the investigation showed and what remains uncertain.
+Professional connection: How the work relates to SOC investigation practices.
+I will keep the public version sanitized and include only information approved for publication. For the specific 2.2 work record, I should fill in the actual searches, evidence, and AI-verification actions recorded there rather than implying steps that were not performed.
+
+1. Intended reader and analyst question
+Intended reader: A new SOC analyst or another authorized analyst who needs to repeat or review a basic investigation.
+
+Analyst question: “What activity occurred during the reported time period, which accounts or systems were involved, and does the available evidence support treating it as suspicious?”
+
+2. Example sources, useful information, and limitations
+Data category	Example source	Useful information	One limitation
+Authentication	ms:aad:signin	Account, sign-in time, result, and available location or client details; useful for investigating unusual or failed sign-ins.	A sign-in record alone may not establish who was using the account or whether the activity was authorized.
+Endpoint	symantec:ep:scan:file	File-scan activity and possible malware detections on workstations.	A scan event may not show whether a file executed or what it did afterward.
+Network/cloud	aws:cloudwatch:vpcflow	Network-flow patterns, such as connections between addresses and unusual traffic.	Flow records show connection metadata, not necessarily the content of traffic or what an application did.
+Network/cloud	aws:cloudtrail	AWS API activity, including resource or configuration actions and access attempts.	It covers recorded AWS API activity, not every action occurring inside an operating system or application.
+These are examples from the Frothly environment described in the course material. Actual field names and available details can vary with data configuration. Splunk’s documentation explains that fields can be used to narrow searches and that the fields available depend on the event data. 
+splunk.com
+
+3. Ordered procedure
+Define the question and time scope. Write down what the lead asks, the relevant users or assets, the start and end times, and the time zone. Confirm that the systems being examined are authorized and in scope.
+Choose relevant data. Select sourcetypes that can answer the question. For a possible Azure account issue, start with ms:aad:signin; for AWS activity, consider aws:cloudtrail; for endpoint detections, use the available endpoint sourcetype.
+Inspect fields and sample events. In Splunk, review the raw events and available fields before relying on a particular field. Check timestamps, account or host identifiers, event outcomes, and source or destination details where present. Splunk notes that field names are case-sensitive and that field extraction depends on the data. 
+splunk.com
+Apply and explain filters or transformations. Start with a time-bounded, relevant sourcetype search. Add filters only when their meaning is understood; record what each filter excludes. If using a transformation or aggregation, preserve a way to return to the underlying events.
+Record observations and uncertainty. Note what the events show, what they do not show, and any missing or conflicting data. Separate observed facts from interpretations. Preserve timestamps with their time zone and record the search criteria so another analyst can repeat the work.
+Seek corroboration or escalate. Compare relevant evidence across sources—for example, an authentication event with endpoint or network activity. If logs are missing, evidence conflicts, the activity may be active or high impact, or the issue is outside scope, document the uncertainty and escalate to the appropriate analyst or incident responder.
+4. Invented training example: broad versus narrow filter
+This is invented training data, not a real investigation result.
+
+Suppose a training dataset contains 100 sign-in events during a one-hour window. A broad search for all sign-ins by one test account returns 100 events, including successful and failed attempts from several devices. A narrower filter for that account and failed sign-ins returns 12 events.
+
+The narrow result makes the failed attempts easier to review, but it does not prove an attack. It may also hide relevant context, such as successful sign-ins before or after those failures. The analyst should document both the time range and the filter, then inspect surrounding events before interpreting the pattern.
+
+5. Original casebook table and success checks
+Casebook item	What I will record
+Search context	Analyst question, authorized scope, time range, and time zone
+Data examined	Sourcetypes and relevant fields reviewed
+Method	Search criteria, filters, and any transformations
+Findings	Observations linked to specific events or other evidence
+Limits and next steps	Missing data, uncertainty, corroboration needed, or escalation
+I will consider the casebook successful if another authorized analyst can trace each conclusion to evidence, reproduce the search from the recorded criteria, and distinguish facts from assumptions. I will also check that timestamps retain their time zone, filters and transformations are explained, and unresolved uncertainty is visible rather than concealed.
+
+6. Reflection
+Skills: I practiced choosing log sources for an investigation question, inspecting fields, narrowing a time-bounded search, comparing evidence, and communicating uncertainty.
+
+What I did: I organized an investigation procedure from defining the question through gathering context, testing an explanation, recording findings, and deciding whether to corroborate or escalate.
+
+Evidence: The casebook should contain the actual searches, selected sourcetypes, relevant event details, time range and time zone, and the reasoning behind each finding. I should enter those specifics from my course work record rather than inventing them.
+AI use and verification: If AI was used, I will document the bounded, sanitized prompt and retain the response in the approved record. I will check claims against the original events or trusted documentation, record corrections, and obtain human approval before relying on AI-assisted conclusions. AI can help organize notes or suggest questions; the analyst must independently establish scope, validate evidence, interpret events, and decide whether to escalate. If AI was not used, I will state that.
+
+What I learned: A source type helps identify the structure and likely use of event data, but no single log source necessarily answers the whole question. A narrow search is useful for focus, yet can omit context; results must be interpreted alongside the search scope and limitations.
+
+Cybersecurity connection: This process supports alert triage and incident investigation by helping analysts test whether activity is concerning, seek corroboration, and avoid treating an unusual event as proof on its own.
+
+Professional connection: Clear, repeatable notes help teammates review an investigation, support handoffs, and make uncertainty easier to escalate.
+
+Change after feedback: Use this only if it matches what happened in your course work: “After feedback, I added the time zone and documented what my filters excluded so another analyst could reproduce the search and understand its limits.” If your actual change was different, replace this sentence with the change shown in your work record.
