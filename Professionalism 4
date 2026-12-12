@@ -1,0 +1,7 @@
+“In the Week 8 simulation, the finding was [incident finding], supported by [specific evidence and case-record reference]. The evidence supports [what it establishes]; [uncertainty or unverified point] remains.
+
+I recommend preserving relevant incident records under the organization’s retention policy and documenting the incident in a way that supports an objective review. The review should assess detection and response timelines, whether the cause and impact were identified, and what improvements are warranted. Incident counts alone don’t establish whether the response team performed well or poorly; they should be considered by incident type and alongside other measures. If legal action or a preservation requirement applies, the evidence should not be deleted until the appropriate authority confirms it can be released.
+
+I’m handing this to [receiving role]. The next check is [specific check]: confirm the applicable retention requirement, any legal hold, and that the evidence and incident timeline are documented. Record the result in [case-record location].
+
+I reviewed the submitted prompt and response and checks [reference check one] and [reference check two]. I [accepted or corrected one point] because [case-supported reason]. My final judgment is [your conclusion and limits]; the authorized human decision-maker determines retention and operational actions.”
